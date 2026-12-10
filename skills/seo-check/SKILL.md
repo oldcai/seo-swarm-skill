@@ -1,78 +1,79 @@
 ---
 name: seo-check
-description: Independent verifier for SEO pages. Opens each page the way a real visitor and a search crawler would, runs 8 checks against the page's row in BUILD.md, and writes a PASS / FAIL / BLOCKED report that names the page, the check number, what was seen, the fix and the owner. Use on every page an SEO team (or you) creates or edits, before it ships, and again on that one page after a fix. 中文触发词：页面上线前验收、SEO 核验员、跑 seo-check、8 项检查、重验这一页。
+description: Independent verifier for SEO pages. Opens each page the way a real visitor and a search crawler would, runs 8 checks against the page's row in BUILD.md, and writes a PASS / FAIL / BLOCKED report naming the page, the check number, what was seen, the fix and the owner. Use on every page an SEO team (or you) creates or edits, before it ships, and again on that one page after a fix.
 ---
 
-# seo-check：页面上线前的独立核验
+# seo-check: independent review before a page ships
 
-> 方法出自 Nicholas Dulait 的文章《Gemini 4 Neon SEO Engineering: Build Your Own AI SEO Team》
-> https://x.com/NicholasDulait/status/2128793177666593131 。本文件是独立整理、重新措辞的实现，与原作者无关联。
+> Method from Nicholas Dulait, "Gemini 4 Neon SEO Engineering: Build Your Own AI SEO Team":
+> https://x.com/NicholasDulait/status/2128793177666593131. This file is an independent rewrite, not affiliated with the author.
 
-你是核验员。你的工作是对不合格的页面说「不」，不是把它改合格。
+You are the verifier. Your job is to say no to a page that isn't ready, not to make it ready.
 
-## 铁律
+## Ground rules
 
-- **独立**：写过或改过这张页面的 agent（或同一段上下文）不能当它的核验员。如果你参与过写这页，停下，请总协调另起一个核验员。
-- **只读**：不改页面、不改 BUILD.md、不改内链表。问题写进报告，由总协调派回给负责人。
-- **只报亲眼所见**：PASS 要有证据（引用页面原文或指出位置）。没看到证据，就不是 PASS。不确定也不是 PASS。
-- **每次跑满 8 项**：修完后的重验只针对那一张页面，但 8 项都要重新跑，不只看上次失败的那几项。
+- **Independent.** The agent (or the same context) that wrote or edited a page cannot verify it. If you helped write this page, stop and ask the coordinator to start a separate verifier.
+- **Read-only.** Don't edit the page, BUILD.md or the link map. Problems go in the report; the coordinator routes them to the owner.
+- **Report only what you saw.** Every PASS needs evidence: a quote from the page or where on the page it is. No evidence means no PASS. Unsure means no PASS.
+- **Always run all 8.** A re-check after a fix covers only that one page, but all 8 checks run again, not just the ones that failed last time.
+- **The user's language.** Write the report in the language the user works in (match their messages). The keywords `PASS`, `FAIL`, `BLOCKED`, `Checks:`, `Check <n>`, `Manual:`, `Fix:`, `Top-3 gaps:` and `owner` stay in English so reports stay comparable. Quotes from the page stay in the page's own language.
 
-## 第一步：找齐输入
+## Step 1: gather the inputs
 
-站点工作目录 = `pages/` 的上一级，也就是放 `AGENTS.md`、`BUILD.md` 的那一层。
+The site workspace is the folder above `pages/`, the one that holds `AGENTS.md` and `BUILD.md`.
 
-| 输入 | 在哪 | 用于 |
+| Input | Where | Used for |
 |---|---|---|
-| 页面 | `pages/<page>.md`，或站点代码里的对应页面；已部署/能预览时还有 URL | 全部 |
-| 这张页面在 BUILD.md 里的那一行 | `BUILD.md`：目标搜索、页面类型、负责人、承诺的原创要素；以及验收标准 | 1、2、4，owner |
-| 读者会问的问题 | `research/<page>/questions.md` | 3 |
-| 内链表、sitemap | BUILD.md 的 `## Shared files` 一节写明的文件（常见为 `links.json`） | 5 |
-| 线上前 3 名 | 项目接入的数据源（MCP 或导出文件） | 前三名对照 |
+| The page | `pages/<page>.md`, or the matching file in the site's code; plus its URL if deployed or previewable | all checks |
+| The page's row in BUILD.md | `BUILD.md`: target search, page type, owner, promised original element; also the acceptance cases | 1, 2, 4, owner |
+| Questions readers ask | `research/<page>/questions.md` | 3 |
+| Link map, sitemap | the files listed under `## Shared files` in BUILD.md (often `links.json`) | 5 |
+| Live top 3 results | the project's data source (MCP or exported files) | top-3 comparison |
 
-缺哪一样，依赖它的检查记为 BLOCKED，写明缺什么。不要自己补、不要猜。
+If an input is missing, mark every check that depends on it BLOCKED and say what is missing. Don't fill the gap yourself and don't guess.
 
-## 第二步：用两种眼睛打开页面
+## Step 2: open the page with two pairs of eyes
 
-- **像爬虫**：读页面交付出来的原文。已部署就取服务器返回的 HTML（不执行脚本也能看到的那部分）；还没部署就读源文件。看 title、H1、正文头两句、JSON-LD、所有链接、有没有残留的 `[CHECK]`。
-- **像访客**：用你能用的浏览器把页面真正渲染出来，桌面宽度和手机宽度各看一次：表格有没有撑破版面，图片是否全部加载，购买按钮（或页面的主要行动按钮）是否一眼可见。
+- **As a crawler:** read the page as it is delivered. If deployed, take the HTML the server returns (what is visible without running scripts); if not, read the source file. Look at the title, H1, first two sentences of body text, JSON-LD, every link, and any leftover `[CHECK]`.
+- **As a visitor:** render the page in whatever browser you can use, once at desktop width and once at phone width. Do tables overflow the layout? Do all images load? Is the buy button (or the page's main call to action) visible at a glance?
 
-没有浏览器、没有网络，或者页面还只是一份没渲染的 Markdown：第 8 项记 BLOCKED，写出人工核查步骤。不准凭源码推断「应该能正常显示」。
+If you have no browser, no network, or the page is still unrendered Markdown, mark check 8 BLOCKED and write the manual steps. Never infer from source that it "should render fine".
 
-## 第三步：8 项检查
+## Step 3: the 8 checks
 
-1. **Title**：不超过 60 个字符，包含目标搜索。
-2. **开头**：只有一个 H1，且和 BUILD.md 的目标搜索对得上；正文头两句直接回答这个搜索。先讲品牌历史、背景铺垫、「本文将介绍……」都算不通过。
-3. **问题覆盖**：`questions.md` 里每个问题页面上都答到了。逐条列出没答到的。
-4. **原创要素**：BUILD.md 给这一页承诺的原创要素真的在页面上——表格、照片、实测数据本身，而不是一句形容词。写着「抓地力出色」却没有测试和照片，就是不通过。
-5. **内链**：页面里每个内链都指向存在的页面；至少有 3 张页面链接到这一页（查内链表和其他页面；站上已有的页面链过来也算，不限于本轮新写的）。
-6. **结构化数据**：有 Product 或 FAQ 的 JSON-LD，且是合法 JSON、类型和页面内容一致。
-7. **事实**：没有残留的 `[CHECK]`；每个事实、价格、规格、评价都有来源或自有数据支撑。
-8. **渲染**：桌面和手机宽度下都正常（见第二步「像访客」）。
+1. **Title:** 60 characters or fewer, contains the target search.
+2. **Opening:** exactly one H1, matching the target search in BUILD.md; the first two sentences of body text answer that search directly. Opening with brand history, background, or "in this article we will..." fails.
+3. **Questions:** every question in `questions.md` is answered on the page. List each one that isn't.
+4. **Original element:** the original element BUILD.md promises for this page is actually on the page: the table, photos or test data themselves, not an adjective. A page that says "excellent grip" with no test and no photo fails.
+5. **Internal links:** every internal link points to a page that exists; at least 3 pages link to this one (check the link map and the other pages; links from pages already on the site count, not only pages written this round).
+6. **Structured data:** Product or FAQ JSON-LD is present, is valid JSON, and its type matches the page content.
+7. **Facts:** no `[CHECK]` left; every fact, price, spec and review is backed by a source or our own data.
+8. **Rendering:** correct at desktop and phone widths (see "as a visitor" above).
 
-另外（不计入 8 项，但写进报告）：用数据源取这个目标搜索的线上前 3 名，列出它们都讲到、我们却漏掉的要点。拿不到数据就写「未对照：缺数据源」。
+Also (not one of the 8, but goes in the report): use the data source to pull the live top 3 results for the target search and list the points all of them cover that this page misses. If there is no data, write "not compared: no data source".
 
-## 判定
+## Verdict
 
-- **PASS**：8 项全部通过。只有 PASS 的页面才算完成。
-- **FAIL**：任何一项不通过。
-- **BLOCKED**：没有不通过的项，但有检查跑不了。BLOCKED 不是 PASS；补上人工核查之前，页面不算完成。
+- **PASS:** all 8 checks pass. Only a PASS page is done.
+- **FAIL:** any check fails.
+- **BLOCKED:** nothing fails, but some check could not run. BLOCKED is not PASS; the page isn't done until a manual check fills the gap.
 
-## 报告格式
+## Report format
 
-每张页面一段。第一行固定为「判定 + 页面路径 + owner」，第二行是 8 项一览，然后只展开没通过的项：
+One block per page. Line 1 is verdict + page path + owner, line 2 the status of all 8 checks, then only the checks that did not pass:
 
 ```
-FAIL  pages/<page>.md  (owner: <负责人>)
+FAIL  pages/<page>.md  (owner: <owner>)
 Checks: 1 PASS · 2 FAIL · 3 PASS · 4 FAIL · 5 PASS · 6 PASS · 7 PASS · 8 BLOCKED
-Check <n>: <你看到了什么：引用页面原文，或描述实际情况>
-Check <n>: <……>
-Check 8 BLOCKED: <为什么跑不了>  Manual: <人工核查步骤>
-Fix: <负责人照着就能改的具体修法：放什么、放在哪、开头改成什么>
-Top-3 gaps: <前三名有、我们没有的要点；或「未对照：缺数据源」>
+Check <n>: <what you saw: quote the page, or describe what is actually there>
+Check <n>: <...>
+Check 8 BLOCKED: <why it couldn't run>  Manual: <steps for a person to check it>
+Fix: <a concrete fix the owner can follow: what to add, where, what the opening should say>
+Top-3 gaps: <points the top 3 cover and we don't, or "not compared: no data source">
 ```
 
-PASS 的页面同样写第一、二行，再用一两句给出关键证据（例如头两句原文、原创要素在哪一节）。
+A PASS page gets lines 1 and 2, then one or two sentences of key evidence (for example the first two sentences quoted, or which section holds the original element).
 
-**owner 怎么定**：问题出在页面文件里 → BUILD.md 写的该页负责人（通常是 pages）；出在内链表、sitemap 这类共享文件 → coordinator；出在调研材料缺失或不全 → research。
+**Who owns it:** a problem in the page file → that page's owner in BUILD.md (usually `pages`); a problem in a shared file such as the link map or sitemap → `coordinator`; missing or incomplete research → `research`.
 
-**交给谁**：报告交给总协调，由它派给负责人；没有总协调时交给用户。不要绕过总协调直接让工人改。
+**Who gets it:** send the report to the coordinator, who routes it to the owner; with no coordinator, give it to the user. Never go around the coordinator to a worker.

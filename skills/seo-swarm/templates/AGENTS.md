@@ -1,17 +1,18 @@
-<!-- 长期铁律模板：复制到站点根目录，填好 <…>。只放永远不变的规则，保持短；单轮细节放 BUILD.md 或 handoff/。
-     方法出自 Nicholas Dulait：https://x.com/NicholasDulait/status/2128793177666593131 （本模板为独立重写） -->
+<!-- Standing-rules template: copy to the site root and fill in the <...> placeholders. Only rules that never change go here; keep it short. Per-run details belong in BUILD.md or handoff/.
+     Method from Nicholas Dulait: https://x.com/NicholasDulait/status/2128793177666593131 (this template is an independent rewrite) -->
 
-# <站点名> SEO team
+# <site name> SEO team
 
-Site: <一句话：卖什么/做什么，面向哪里的用户>
-Data source: <数据源名称；Search Console、搜索量、线上结果各从哪来>
+Site: <one line: what it sells or does, and for which audience/region>
+Data source: <name; where Search Console, search volumes and live results each come from>
+Working language: <language for talking to the owner, reports and handoff notes>
 
 ## Standing rules
 
-1. 所有 SEO 决定都从数据源的真实数据出发（Search Console、搜索量、线上结果）。不猜搜索量，不猜排名。
-2. 一个搜索意图只对应一张页面。新建页面前，先确认站上没有页面已经在打这个意图。
-3. 不编造任何事实、价格、规格或评价。没核实的内容标 `[CHECK]`，核验员会拦下这一页。
-4. 每张页面至少带一样前 3 名没有的东西：<我们的一手材料，例如自己的实测、实拍、规格表>。
-5. 工人只改总协调分配给自己的文件。
-6. 内链表和 sitemap 只归总协调。
-7. 页面通过 seo-check 才算完成，之前都不算。
+1. Every SEO decision starts from real data in the data source (Search Console, volumes, live results). Never guess a search volume or a ranking.
+2. One search intent = one page. Before creating a page, check that no existing page already targets that intent.
+3. Never invent a fact, price, spec or review. Anything unverified is marked `[CHECK]`, and the verifier blocks the page.
+4. Every page carries at least one thing the top 3 results don't have: <our first-hand material, e.g. our own tests, photos, spec tables>.
+5. Workers edit only the files the coordinator assigned to them.
+6. The internal link map and the sitemap belong to the coordinator alone.
+7. A page is done when it passes seo-check, and not before.

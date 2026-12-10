@@ -1,50 +1,51 @@
-<!-- 本轮施工契约模板：由总协调用真实数据起草，用户审过、批准后才开工。每一轮重写。
-     方法出自 Nicholas Dulait：https://x.com/NicholasDulait/status/2128793177666593131 （本模板为独立重写） -->
+<!-- Contract template for one run: the coordinator drafts it from real data; work starts only after the user reviews and approves it. Rewritten every run.
+     Method from Nicholas Dulait: https://x.com/NicholasDulait/status/2128793177666593131 (this template is an independent rewrite) -->
 
-# BUILD: <词群名，例如种子搜索词>
+# BUILD: <cluster name, e.g. the seed search>
 
-Status: <DRAFT | APPROVED by <用户> on <日期>>
-Data: <数据源>，拉取于 <日期>
+Status: <DRAFT | APPROVED by <user> on <date>>
+Data: <data source>, pulled on <date>
+Page language: <language the pages are written in>
 
 ## Searches
 
-按意图分组。数字全部来自数据源，不许估。
+Grouped by intent. Every number comes from the data source; no estimates.
 
-| 搜索 | 月搜索量 | 我们当前排名 / 页面 | 前 3 名 | 意图组 |
+| Search | Monthly volume | Our position / page | Top 3 | Intent group |
 |---|---|---|---|---|
-| <…> | <…> | <… 或 none> | <URL 1>, <URL 2>, <URL 3> | <…> |
+| <...> | <...> | <... or none> | <URL 1>, <URL 2>, <URL 3> | <...> |
 
 ## Pages
 
-一行一张页面。一个意图一张页面，一张页面一个负责人。
+One row per page. One intent per page, one owner per page.
 
-| page | 目标搜索 | 类型（品类 / 指南 / 对比） | URL（新建 / 已有） | owner | 原创要素 |
+| page | Target search | Type (category / guide / comparison) | URL (new / existing) | owner | Original element |
 |---|---|---|---|---|---|
-| <slug> | <…> | <…> | <…> | pages | <用户提供的一手材料，写具体：什么测试、几张照片、哪张表> |
+| <slug> | <...> | <...> | <...> | pages | <first-hand material from the user, stated precisely: which test, how many photos, which table> |
 
-本轮先做：<1 张品类页 + 2 张指南页的 slug>
+This run builds: <slugs of 1 category page + 2 guides>
 
 ## Merge decisions
 
-看起来该归同一页的搜索，总协调在这里裁定：
+When searches look like they belong on one page, the coordinator decides here:
 
-- <搜索 A> 与 <搜索 B> → <合并到 page / 分开，理由（引用数据）>
+- <search A> and <search B> → <merge into <page> / keep separate, with the reason from the data>
 
 ## Acceptance cases
 
-- 词群里每个搜索意图只对应一张页面，没有两张页面互抢同一个搜索。
-- 每张页面头两句直接回答它的目标搜索。
-- 每张页面都落实了上表里承诺的原创要素。
-- <链接结构，例如：品类页链接到每张指南页，每张指南页链回品类页>
-- 今天 ChatGPT 和 Claude 对 5 个核心问题的回答已原话存档，供 28 天后对比。
-- <用户补充的其他验收标准>
+- Each search intent in the cluster has exactly one page; no two pages compete for the same search.
+- The first two sentences of each page answer its target search.
+- Each page carries the original element promised in the table above.
+- <link structure, e.g.: the category page links to every guide; every guide links back to the category page>
+- Today's ChatGPT and Claude answers to the 5 core questions are saved word for word, for comparison on day 28.
+- <any other acceptance case from the user>
 
 ## Shared files
 
-| 文件 | 唯一负责人 |
+| File | Single owner |
 |---|---|
 | `research/` | research |
-| `pages/`（只写分给自己的页面） | pages |
-| `<links.json>`（内链表） | coordinator |
-| `<sitemap 路径>` | coordinator |
+| `pages/` (only the pages assigned to it) | pages |
+| `<links.json>` (internal link map) | coordinator |
+| `<sitemap path>` | coordinator |
 | `BUILD.md` | coordinator |

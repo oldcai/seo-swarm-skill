@@ -1,51 +1,51 @@
-<!-- 交接文档模板：一轮通过后立刻写，存为 handoff/<YYYY-MM>-<cluster>.md。下一轮开工前先读它。
-     方法出自 Nicholas Dulait：https://x.com/NicholasDulait/status/2128793177666593131 （本模板为独立重写） -->
+<!-- Handoff template: write it as soon as a run passes, saved as handoff/<YYYY-MM>-<cluster>.md, in the working language. Read it before the next run starts.
+     Method from Nicholas Dulait: https://x.com/NicholasDulait/status/2128793177666593131 (this template is an independent rewrite) -->
 
-# Handoff: <词群名> — <日期>
+# Handoff: <cluster name> — <date>
 
 ## Pages shipped
 
-| URL | 目标搜索 | 原创要素 | 上线日期 |
+| URL | Target search | Original element | Published |
 |---|---|---|---|
-| <…> | <…> | <…> | <…> |
+| <...> | <...> | <...> | <...> |
 
 ## Pages blocked
 
-- <page>：<卡在哪一项、为什么、下一步>
+- <page>: <which check, why, next step>
 
 ## Checks that failed most
 
-| 检查项 | 失败次数 | 能防住它的规则 |
+| Check | Times failed | Rule that would prevent it |
 |---|---|---|
-| Check <n> | <…> | <…> |
+| Check <n> | <...> | <...> |
 
 ## Coordinator decisions not yet in AGENTS.md
 
-- <裁定> — 提议进 AGENTS.md：<是 / 否，理由>（用户同意前不改 AGENTS.md）
+- <decision> — propose for AGENTS.md: <yes / no, and why> (AGENTS.md is not edited until the user agrees)
 
-## AI answers today（原话，不要改写）
+## AI answers today (word for word, do not paraphrase)
 
-5 个核心问题，每个都记 ChatGPT 和 Claude 的原文回答；对方引用了来源就一并记下。
+For each of the 5 core questions, record the full answers from ChatGPT and Claude, plus any sources they cite.
 
-### Q1: <问题>
-- ChatGPT（<日期>）：<原话> 来源：<… 或 none>
-- Claude（<日期>）：<原话> 来源：<… 或 none>
+### Q1: <question>
+- ChatGPT (<date>): <exact answer> Sources: <... or none>
+- Claude (<date>): <exact answer> Sources: <... or none>
 
-### Q2–Q5: <同上格式>
+### Q2–Q5: <same format>
 
 ## Run metrics
 
-- 耗时：<…>
-- 出动工人数：<…>
-- 模型：<coordinator / workers / verifier 各用什么>
-- 未通过的检查：<…>
-- 额度消耗：订阅 <界面显示的数字>；API 账单 <…>（分开记）
+- Time taken: <...>
+- Workers used: <...>
+- Models: <coordinator / workers / verifier>
+- Failed checks: <...>
+- Quota used: subscription <figure shown in the tool>; API bill <...> (record separately)
 
-## Day 28 re-check — <上线日期 + 28 天>
+## Day 28 re-check — <publication date + 28 days>
 
-- [ ] Search Console：每条新 URL 的点击、展示、平均排名
-  - <URL>：clicks <…> · impressions <…> · avg position <…>
-- [ ] 同样 5 个问题再问 ChatGPT 和 Claude，和上面原话逐字对比
-  - 站点被点名了吗：<…>
-  - 页面被引用了吗：<…>
-- [ ] 结论和要带进下一轮的规则：<…>
+- [ ] Search Console: clicks, impressions and average position for each new URL
+  - <URL>: clicks <...> · impressions <...> · avg position <...>
+- [ ] Ask ChatGPT and Claude the same 5 questions again; compare word for word with the answers above
+  - Is the site named now: <...>
+  - Is a page cited: <...>
+- [ ] Conclusions and rules to carry into the next run: <...>
