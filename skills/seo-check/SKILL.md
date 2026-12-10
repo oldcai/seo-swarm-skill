@@ -55,6 +55,7 @@ Checks 2, 3, 4, 7 and 8 are about **content**: what a reader gets. Checks 1, 5 a
    - **Contradicts a source of truth:** fails, but only if you quote the page sentence, quote the source (file and line, or URL), and say what a reader would experience differently from what the page says.
    - **Imprecise but true in practice** (what a reader experiences matches the page, even if some detail in the source differs): a `Note:` with both sides quoted, not a failure.
    - **Has a source you could not reach or read:** `Not verified:`, kept apart from failures.
+   - Sources stay behind the page: body text that shows readers a source file name, code identifier or internal field name (e.g. `combat.ts`, `sideStart`) fails. Say what the reader sees in the product instead.
 8. **Rendering** (content): correct at desktop and phone widths (see "as a visitor" above), and the first screen shows this page's own heading or subject, not only a block shared with other pages.
 
 Also (not one of the 8, but goes in the report): use the data source to pull the live top 3 results for the target search and list the points all of them cover that this page misses. If there is no data, write "not compared: no data source".
