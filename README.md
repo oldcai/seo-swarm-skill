@@ -8,6 +8,8 @@ https://x.com/NicholasDulait/status/2128793177666593131
 
 本仓库是对这篇公开文章方法的独立整理和重写，不是原文的翻译或转载。
 
+配套讲解视频（中文，5 分钟）：https://youtu.be/PGgetz1yFCI
+
 ## 核心是一个顺序
 
 **数据 → 规章 → 契约 → 战队 → 核验员**，最后交给 28 天后的 Search Console。
