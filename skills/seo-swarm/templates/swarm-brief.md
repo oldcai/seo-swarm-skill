@@ -6,7 +6,7 @@
 Team (name every model; workers otherwise inherit the main conversation's model):
 
 - coordinator: Gemini 4 Neon. Keeps BUILD.md current, assigns files, settles conflicts. The only one who writes BUILD.md, <links.json> and <sitemap path>.
-- research: Gemini 4 Hydrogen. Writes only `research/<page>/`: related searches for each page, how the top 3 are structured, the questions people ask (always in `research/<page>/questions.md`), and what ChatGPT and Claude answer today. All data from <data source>; no estimates.
+- research: Gemini 4 Hydrogen. Writes only `research/<page>/`: related searches for each page, how the top 3 are structured, the questions people ask (always in `research/<page>/questions.md`, each with its source: a related-questions entry on a live results page, or a named top-3 page that answers it), and what ChatGPT and Claude answer today. All data from <data source>; no estimates.
 - pages: Gemini 4 Hydrogen. Writes `pages/<page>.md` (or <real page path> on a code site) from `research/<page>/`, in <page language>. Edits only the files assigned to it.
 - verifier: independent, never the agent that wrote the page. Runs the seo-check skill on every finished page and reports failures to the page's owner through the coordinator.
 

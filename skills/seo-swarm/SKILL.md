@@ -1,6 +1,6 @@
 ---
 name: seo-swarm
-description: Walks a site owner through building SEO pages with a small AI agent team - one coordinator, a research worker, a page worker and an independent verifier - in the order data, rules, contract, team, verifier, then a Day-28 review in Search Console. Built for Google Antigravity (/swarm, Orchestrator) and adaptable to Claude Code, Codex and similar tools with skills and subagents. Use when someone wants AI agents to plan and write SEO pages or a keyword cluster for their own site, set up an SEO swarm, draft AGENTS.md or BUILD.md for SEO work, write the run handoff, or do the 28-day review. Stops if no real search data is connected.
+description: Walks a site owner through building SEO pages with a small AI agent team - one coordinator, a research worker, a page worker and an independent verifier - in the order data, rules, contract, team, verifier, then a Day-28 review in Search Console. Built for Google Antigravity (/swarm, Orchestrator) and adaptable to Claude Code, Codex and similar tools with skills and subagents. Use when someone wants AI agents to plan and write SEO pages or a keyword cluster for their own site, set up an SEO swarm, draft AGENTS.md or BUILD.md for SEO work, write the run handoff, or do the 28-day review. Also use it to audit pages that already exist, such as a quality review of some pages or a whole site, "why does this site get rejected or not rank", or a review before submitting a site; that mode is read-only and produces a report instead of pages. Stops if no real search data is connected.
 ---
 
 # seo-swarm: data → rules → contract → team → verifier
@@ -13,7 +13,9 @@ Wherever the user has to click something in their tool or make a call, tell them
 
 **Language:** talk to the user in their language (match their messages), and write pages, reports and handoff notes in it too, unless BUILD.md sets a different language for the pages (for example a Chinese-speaking owner of an English-language site). The verifier's report keywords (`PASS`, `FAIL`, `BLOCKED`, `Check <n>`, `Fix`, `owner`) stay in English.
 
-Files that ship with this skill: `templates/AGENTS.md`, `templates/BUILD.md`, `templates/swarm-brief.md`, `templates/HANDOFF.md`, and the verifier skill next to this one, `../seo-check/SKILL.md`.
+Files that ship with this skill: `templates/AGENTS.md`, `templates/BUILD.md`, `templates/swarm-brief.md`, `templates/HANDOFF.md`, `references/audit.md`, and the verifier skill next to this one, `../seo-check/SKILL.md`.
+
+**Build or audit?** This file describes building new pages. If the user wants pages that already exist checked instead (a quality review, "why is my site rejected / not ranking", a review before submitting the site somewhere), read `references/audit.md` and follow it: same team and same checks, but read-only, a retroactive BUILD.md, and a report instead of pages.
 
 ## Step 1: confirm a real data source (stop if there isn't one)
 
@@ -34,6 +36,8 @@ Confirm each of the three and note where it comes from (it goes into AGENTS.md a
 - Don't draft BUILD.md and don't write pages.
 
 One exception: Search Console is connected but the site is new and has no data yet. Record 0 as it is; don't estimate.
+
+(Auditing existing pages needs Search Console and live results but not volumes; see `references/audit.md`.)
 
 ## Step 2: one workspace per site, and the model split
 
